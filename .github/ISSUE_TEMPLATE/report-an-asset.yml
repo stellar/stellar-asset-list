@@ -5,17 +5,18 @@ body:
   - type: markdown
     attributes:
       value: |
-        Use this form to report a problem with an asset on the [SDF Tracked Assets list](https://assets.stellar.org/assetlist.json). We don't take requests to add assets.
+        Use this form to report a problem with the [SDF Tracked Assets list](https://assets.stellar.org/assetlist.json) or an asset on it. We don't take requests to add assets.
 
   - type: dropdown
     id: report_type
     attributes:
       label: What's wrong?
       options:
-        - Wrong name, organization, domain or icon
+        - Wrong code, name, organization, domain, decimals or icon
         - Wrong issuer account or contract address
         - This asset should not be on the list
         - I'm the issuer and want this asset removed
+        - A problem with the whole list, such as it not loading
         - Something else
     validations:
       required: true
@@ -24,17 +25,18 @@ body:
     id: asset_code
     attributes:
       label: Asset code
+      description: As shown on the list. Leave blank for a problem with the whole list.
       placeholder: USDC
     validations:
-      required: true
+      required: false
 
   - type: input
     id: asset_id
     attributes:
       label: Issuer account or contract address
-      description: The issuer account (starts with G), or the contract address (starts with C) for a contract-only token.
+      description: As shown on the list, on the Stellar public network. The issuer account starts with G; the contract address starts with C. Leave blank for a problem with the whole list.
     validations:
-      required: true
+      required: false
 
   - type: textarea
     id: details
