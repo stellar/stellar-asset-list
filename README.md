@@ -23,9 +23,11 @@ This repo holds the documentation and the form for reporting problems. The list 
 | `decimals` | Number of decimal places to display. Left out when it isn't known.                                                                      |
 | `icon`     | Link to the logo the issuer publishes in its own `stellar.toml`. SDF links to it and does not host a copy. Left out when there is none. |
 
-## How an asset gets on the list
+## Which assets are listed
 
-An asset is listed only when its issuer has publicly tied itself to that exact asset through its own channels: the home domain on its issuer account, its `stellar.toml`, or its own website. A matching name or ticker is not enough.
+The list covers assets the SDF data team tracks for network analytics. It is not every asset on Stellar, and meeting the condition below does not add an asset to the list.
+
+Before any asset is listed, its issuer must have publicly tied itself to that exact asset through its own channels: the home domain on its issuer account, its `stellar.toml`, or its own website.
 
 SDF's data team maintains the list. We don't take requests to add assets, and SDF takes no payment for including one.
 
