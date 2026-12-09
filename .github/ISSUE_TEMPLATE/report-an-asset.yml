@@ -1,0 +1,53 @@
+name: Report an asset
+description: Report wrong details for an asset on the SDF Tracked Assets list, or an asset that shouldn't be on it.
+title: "Report: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to report a problem with an asset on the [SDF Tracked Assets list](https://assets.stellar.org/assetlist.json). We don't take requests to add assets.
+
+  - type: dropdown
+    id: report_type
+    attributes:
+      label: What's wrong?
+      options:
+        - Wrong name, organization, domain or icon
+        - Wrong issuer account or contract address
+        - This asset should not be on the list
+        - I'm the issuer and want this asset removed
+        - Something else
+    validations:
+      required: true
+
+  - type: input
+    id: asset_code
+    attributes:
+      label: Asset code
+      placeholder: USDC
+    validations:
+      required: true
+
+  - type: input
+    id: asset_id
+    attributes:
+      label: Issuer account or contract address
+      description: The issuer account (starts with G), or the contract address (starts with C) for a contract-only token.
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What's wrong, and what the correct value is. If you're the issuer, tell us how we can confirm that, for example a page on your website or your stellar.toml.
+    validations:
+      required: true
+
+  - type: input
+    id: source
+    attributes:
+      label: Public source
+      description: A public link that shows the correct details, such as the issuer's stellar.toml or website.
+    validations:
+      required: false
