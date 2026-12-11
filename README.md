@@ -12,16 +12,16 @@ This repo holds the documentation and the form for reporting problems. The list 
 
 ## What each entry holds
 
-| Field      | What it is                                                                                                                              |
-| ---------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `code`     | The asset code. For a token that exists only as a smart contract, usually the value its `symbol()` function returns.                    |
-| `issuer`   | The Stellar account that issued the asset. Left out for contract-only tokens.                                                           |
-| `contract` | The asset's smart contract address.                                                                                                     |
-| `name`     | Display name for the asset.                                                                                                             |
-| `org`      | The company that issues the asset.                                                                                                      |
-| `domain`   | The home domain set on the issuer's account. Left out when none is set, and for contract-only tokens.                                   |
-| `decimals` | Number of decimal places to display. Left out when it isn't known.                                                                      |
-| `icon`     | Link to the logo the issuer publishes in its own `stellar.toml`. SDF links to it and does not host a copy. Left out when there is none. |
+| Field      | What it is                                                                                                                                                        |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `code`     | The asset code. For a token that exists only as a smart contract, usually the value its `symbol()` function returns.                                              |
+| `issuer`   | The Stellar account that issued the asset. Left out for contract-only tokens.                                                                                     |
+| `contract` | The asset's smart contract address. For a classic asset, its Stellar Asset Contract address, which can be listed before that contract is deployed on the network. |
+| `name`     | Display name for the asset.                                                                                                                                       |
+| `org`      | The company that issues the asset.                                                                                                                                |
+| `domain`   | The home domain set on the issuer's account. Left out when none is set, and for contract-only tokens.                                                             |
+| `decimals` | Number of decimal places to display. Left out when it isn't known.                                                                                                |
+| `icon`     | Link to the logo the issuer publishes in its own `stellar.toml`. SDF links to it and does not host a copy. Left out when there is none.                           |
 
 ## Which assets are listed
 
@@ -33,7 +33,7 @@ SDF's data team maintains the list. We don't take requests to add assets, and SD
 
 ## Updates
 
-The list is rebuilt every day. Its `version` changes when the assets change: the first number when an asset is added or removed or its contract changes, the second when other asset details change. A change to the list's description alone keeps the same version. Apps that use the list should fetch it daily.
+The list is rebuilt every day. Its `version` changes when the assets change: the first number when an asset is added or removed, an asset's contract changes, or entries gain a new field; the second when other asset details change. A change to the list's description alone keeps the same version. Apps that use the list should fetch it daily.
 
 ## Report a problem
 

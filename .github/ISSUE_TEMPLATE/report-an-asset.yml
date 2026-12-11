@@ -1,16 +1,17 @@
-name: Report an asset
+name: Report a problem with an asset
 description: Report wrong details for an asset on the SDF Tracked Assets list, or an asset that shouldn't be on it.
 title: "Report: "
+labels: ["incoming-report"]
 body:
   - type: markdown
     attributes:
       value: |
-        Use this form to report a problem with the [SDF Tracked Assets list](https://assets.stellar.org/assetlist.json) or an asset on it. We don't take requests to add assets.
+        Use this form to report a problem with the [SDF Tracked Assets list](https://assets.stellar.org/assetlist.json) or an asset on it. We don't take requests to add assets, and we close them without review.
 
   - type: dropdown
     id: report_type
     attributes:
-      label: What's wrong?
+      label: What are you reporting?
       options:
         - Wrong code, name, organization, domain, decimals or icon
         - Wrong issuer account or contract address
@@ -24,8 +25,8 @@ body:
   - type: input
     id: asset_code
     attributes:
-      label: Asset code
-      description: As shown on the list. Leave blank for a problem with the whole list.
+      label: Asset code or short name
+      description: As shown on the list, up to 12 characters. Leave blank for a problem with the whole list.
       placeholder: USDC
     validations:
       required: false
@@ -42,7 +43,7 @@ body:
     id: details
     attributes:
       label: Details
-      description: What's wrong, and what the correct value is. If you're the issuer, tell us how we can confirm that, for example a page on your website or your stellar.toml.
+      description: What's wrong, and what the correct value is. If you're the issuer, say so here and put the link that confirms it in the next field.
     validations:
       required: true
 
@@ -50,6 +51,6 @@ body:
     id: source
     attributes:
       label: Public source
-      description: A public link that shows the correct details, such as the issuer's stellar.toml or website.
+      description: One public link that shows the correct details, such as the issuer's stellar.toml or website. If you're the issuer, use a page on your own website or your stellar.toml, so we can confirm the report comes from you.
     validations:
       required: false
